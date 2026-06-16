@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_boardroom_booking_calendar" model="ir.ui.view">
+        <field name="name">boardroom.booking.calendar</field>
+        <field name="model">boardroom.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Boardroom Calendar"
+                      date_start="start_datetime"
+                      date_stop="end_datetime"
+                      color="user_id"
+                      event_open_popup="true"
+                      quick_create="false">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="attendees_count"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_boardroom_booking_list" model="ir.ui.view">
+        <field name="name">boardroom.booking.list</field>
+        <field name="model">boardroom.booking</field>
+        <field name="arch" type="xml">
+            <list string="Boardroom Bookings" decoration-muted="state == 'cancelled'">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="duration_hours"/>
+                <field name="attendees_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_boardroom_booking_form" model="ir.ui.view">
+        <field name="name">boardroom.booking.form</field>
+        <field name="model">boardroom.booking</field>
+        <field name="arch" type="xml">
+            <form string="Boardroom Booking">
+                <header>
+                    <button name="action_cancel_booking"
+                            type="object"
+                            string="Cancel Booking"
+                            class="btn-secondary"
+                            invisible="state == 'cancelled'"/>
+                    <button name="action_restore_booking"
+                            type="object"
+                            string="Restore"
+                            class="btn-primary"
+                            groups="boardroom_booking.group_boardroom_manager"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="booked,cancelled"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Meeting Title"
+                                   readonly="state == 'cancelled'"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="reference" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="attendees_count" readonly="state == 'cancelled'"/>
+                        </group>
+                        <group>
+                            <field name="start_datetime" readonly="state == 'cancelled'"/>
+                            <field name="end_datetime" readonly="state == 'cancelled'"/>
+                            <field name="duration_hours" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"
+                                   placeholder="Optional notes..."
+                                   readonly="state == 'cancelled'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_boardroom_booking_search" model="ir.ui.view">
+        <field name="name">boardroom.booking.search</field>
+        <field name="model">boardroom.booking</field>
+        <field name="arch" type="xml">
+            <search string="Search Boardroom Bookings">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="user_id"/>
+
+                <filter name="active_bookings"
+                        string="Booked"
+                        domain="[('state','=','booked')]"/>
+
+                <filter name="cancelled"
+                        string="Cancelled"
+                        domain="[('state','=','cancelled')]"/>
+
+                <filter name="my_bookings"
+                        string="My Bookings"
+                        domain="[('user_id','=',uid)]"/>
+
+                <separator/>
+
+                <filter name="group_by_user"
+                        string="Booked By"
+                        context="{'group_by': 'user_id'}"/>
+
+                <filter name="group_by_state"
+                        string="Status"
+                        context="{'group_by': 'state'}"/>
+
+                <filter name="group_by_start"
+                        string="Start Date"
+                        context="{'group_by': 'start_datetime'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_boardroom_booking_calendar" model="ir.actions.act_window">
+        <field name="name">Boardroom Calendar</field>
+        <field name="res_model">boardroom.booking</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('state', '!=', 'cancelled')]</field>
+        <field name="context">{'search_default_active_bookings': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first boardroom booking.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_boardroom_booking_all" model="ir.actions.act_window">
+        <field name="name">All Bookings</field>
+        <field name="res_model">boardroom.booking</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="context">{'search_default_active_bookings': 1}</field>
+    </record>
+</odoo>

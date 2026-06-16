@@ -1,0 +1,23 @@
+{
+    "name": "Boardroom Booking",
+    "summary": "Book and manage the company boardroom from Odoo calendar",
+    "version": "19.0.1.0.0",
+    "category": "Productivity",
+    "author": "VAP / Custom",
+    "website": "",
+    "license": "LGPL-3",
+    "depends": ["base", "mail"],
+    "data": [
+        "security/boardroom_security.xml",
+        "security/ir.model.access.csv",
+        "data/sequence_data.xml",
+        "data/mail_template_data.xml",
+        "data/cron_data.xml",
+        "views/boardroom_booking_views.xml",
+        "views/res_users_views.xml",
+        "wizard/boardroom_recurrence_wizard_views.xml",
+        "views/boardroom_menus.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

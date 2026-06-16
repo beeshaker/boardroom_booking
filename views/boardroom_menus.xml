@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_boardroom_root"
+              name="Boardroom"
+              sequence="35"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_boardroom_calendar"
+              name="Calendar"
+              parent="menu_boardroom_root"
+              action="action_boardroom_booking_calendar"
+              sequence="10"/>
+
+    <menuitem id="menu_boardroom_all_bookings"
+              name="All Bookings"
+              parent="menu_boardroom_root"
+              action="action_boardroom_booking_all"
+              sequence="20"/>
+
+    <menuitem id="menu_boardroom_recurring"
+              name="New Weekly Recurring Booking"
+              parent="menu_boardroom_root"
+              action="action_boardroom_recurrence_wizard"
+              sequence="30"/>
+</odoo>
